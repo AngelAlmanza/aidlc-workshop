@@ -161,3 +161,44 @@ Q5: C (Client-side jsPDF for certificate generation)
 **Context**: INCEPTION - Application Design, user change request.
 
 ---
+
+## Application Design — User Approval
+**Timestamp**: 2026-04-23T00:18:00Z
+**User Input**: "all looks ok, procced to next stage"
+**AI Response**: User approved application design. Proceeding to Units Generation stage.
+**Context**: INCEPTION - Application Design approved. Moving to Units Generation.
+
+---
+
+## Units Generation — Plan Created
+**Timestamp**: 2026-04-23T00:19:00Z
+**AI Response**: Created unit-of-work-plan.md with 3 clarifying questions (decomposition approach, database schema strategy, monorepo structure) and a 4-phase execution plan. Awaiting user answers.
+**Context**: INCEPTION - Units Generation, Part 1 - Planning, Steps 1-5.
+
+---
+
+## Units Generation — User Answers Received
+**Timestamp**: 2026-04-23T00:20:00Z
+**User Input**: User answered all 3 questions in unit-of-work-plan.md:
+Q1: B (By functional domain — 4 units)
+Q2: X (First version of DB schema as foundational unit, then evolves alongside backend modules)
+Q3: A (Flat — backend/ and frontend/ at workspace root)
+**AI Response**: All answers validated. No contradictions or ambiguities. Proceeding to Part 2 - Generation. Decomposition: 5 units total (Unit 0: Database Foundation, Unit 1: Auth+Users+Admin, Unit 2: Campaigns+Ideas+Categories, Unit 3: Evaluation+Dashboard+Analytics+Recognition, Unit 4: Frontend).
+**Context**: INCEPTION - Units Generation, Part 1 complete. Moving to Part 2 - Generation.
+
+---
+
+## Units Generation — Artifacts Generated
+**Timestamp**: 2026-04-23T00:21:00Z
+**AI Response**: Generated 3 unit artifacts: unit-of-work.md (5 units: Unit 0 Database Foundation, Unit 1 Auth/Users/Admin, Unit 2 Campaigns/Ideas/Categories, Unit 3 Evaluation/Dashboard/Analytics/Recognition, Unit 4 Frontend), unit-of-work-dependency.md (sequential execution order, shared resources, schema evolution strategy), unit-of-work-story-map.md (all 28 stories mapped, 100% coverage, 5 cross-unit stories identified). Awaiting user approval.
+**Context**: INCEPTION - Units Generation, Step 16. Presenting completion message.
+
+---
+
+## Units Generation — User Requested Changes
+**Timestamp**: 2026-04-23T00:22:00Z
+**User Input**: "We need more units for frontend, first we'll do all design then in another unit implement al functionalities"
+**AI Response**: Split Unit 4 (Frontend) into two units: Unit 4 (Frontend — UI Design and Layout) for pages, components, routing, styling with mock data, and Unit 5 (Frontend — Functionality and Integration) for API wiring, TanStack Query, WebSocket, jsPDF, form logic. Unit 4 can run in parallel with backend units. Unit 5 requires all backend units + Unit 4. Updated all 3 unit artifacts (unit-of-work.md, unit-of-work-dependency.md, unit-of-work-story-map.md).
+**Context**: INCEPTION - Units Generation, user change request.
+
+---
