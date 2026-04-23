@@ -118,3 +118,46 @@ Q5: A (No evaluation visibility until campaign closes)
 **Context**: INCEPTION - Workflow Planning, Step 9. Presenting plan to user.
 
 ---
+
+## Workflow Planning — User Approval
+**Timestamp**: 2026-04-23T00:13:00Z
+**User Input**: "procced with application design"
+**AI Response**: User approved execution plan. Proceeding to Application Design stage.
+**Context**: INCEPTION - Workflow Planning approved. Moving to Application Design.
+
+---
+
+## Application Design — Plan Created
+**Timestamp**: 2026-04-23T00:14:00Z
+**AI Response**: Created application-design-plan.md with 5 clarifying questions (API organization, frontend structure, campaign automation, real-time updates, PDF generation) and a 5-phase execution plan. Awaiting user answers.
+**Context**: INCEPTION - Application Design, Steps 2-6.
+
+---
+
+## Application Design — User Answers Received
+**Timestamp**: 2026-04-23T00:15:00Z
+**User Input**: User answered all 5 questions in application-design-plan.md:
+Q1: A (Module-per-feature NestJS organization)
+Q2: A (Feature-based frontend structure)
+Q3: A (NestJS @nestjs/schedule cron for campaign automation)
+Q4: B (WebSockets for real-time dashboard updates)
+Q5: C (Client-side jsPDF for certificate generation)
+**AI Response**: All answers validated. No contradictions or ambiguities. Proceeding to generate application design artifacts.
+**Context**: INCEPTION - Application Design, Steps 7-9 complete. Moving to Step 10 - artifact generation.
+
+---
+
+## Application Design — Artifacts Generated
+**Timestamp**: 2026-04-23T00:16:00Z
+**AI Response**: Generated 5 application design artifacts: components.md (13 backend modules, 10 frontend features), component-methods.md (full method signatures for all modules + frontend hooks), services.md (10 orchestration flows, 4 external integrations), component-dependency.md (dependency matrix, data flow, event-driven communication, 5-layer architecture), application-design.md (consolidated). Awaiting user approval.
+**Context**: INCEPTION - Application Design, Step 12. Presenting completion message.
+
+---
+
+## Application Design — User Requested Changes
+**Timestamp**: 2026-04-23T00:17:00Z
+**User Input**: "In backend must be defined a common interfaces for common responses, paginated responses and unique error interface. Use Put routes for updated full resources, only use Patch for routes wich only updates a property like active status. In campaign module we have a metod to get active campaigns, this is unnecesary because we can filter them usign query params in route for controller and given filters to service. For frontend we should use same interfaces for common responses, etc. Update useApi or use consider use tanckstack query"
+**AI Response**: Applied 4 changes: (1) Added common backend interfaces (ApiResponse<T>, PaginatedResponse<T>, ApiErrorResponse) to component-methods.md. (2) Changed PUT for full resource updates (categories, drafts), kept PATCH only for single-property changes (deactivate, role). (3) Removed dedicated GET /campaigns/active endpoint and findActive() service method — filtering by status via query params on GET /campaigns. (4) Replaced useApi with TanStack Query (useQuery/useMutation wrappers per feature) and added shared frontend interfaces mirroring backend. Updated components.md, services.md, and application-design.md for consistency.
+**Context**: INCEPTION - Application Design, user change request.
+
+---
