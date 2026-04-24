@@ -9,6 +9,9 @@ import { HealthModule } from './health/health.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { CategoriesModule } from './categories/categories.module';
+import { CampaignsModule } from './campaigns/campaigns.module';
+import { IdeasModule } from './ideas/ideas.module';
+import { FileStorageModule } from './file-storage/file-storage.module';
 import { envValidationSchema } from './config/env.validation';
 
 @Module({
@@ -45,6 +48,9 @@ import { envValidationSchema } from './config/env.validation';
     AuthModule,
     UsersModule,
     CategoriesModule,
+    CampaignsModule,
+    IdeasModule,
+    FileStorageModule,
   ],
 })
 export class AppModule {}

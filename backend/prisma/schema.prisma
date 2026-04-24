@@ -86,6 +86,7 @@ model Campaign {
   evaluationStartDate DateTime      @db.Timestamp(0)
   closedDate          DateTime      @db.Timestamp(0)
   createdById         String
+  maxIdeasPerEmployee Int           @default(1)
   createdAt           DateTime      @default(now()) @db.Timestamp(0)
   updatedAt           DateTime      @updatedAt @db.Timestamp(0)
 

@@ -677,3 +677,253 @@ Awaiting user approval.
 
 ---
 
+
+## Construction Phase — Build and Test (Unit 1) Approved
+**Timestamp**: 2026-04-24T00:21:00Z
+**User Input**: "All looks ok, dont start with Unit 2 yet"
+**AI Response**: User approved build and test for Unit 1. Unit 1 (Auth, Users, Admin) is fully complete. User requested to NOT proceed to Unit 2 yet.
+**Context**: CONSTRUCTION - Build and Test, Unit 1 complete. Pausing before Unit 2.
+
+---
+
+
+## Session Resumption — Unit 2: Campaigns, Ideas, Categories
+**Timestamp**: 2026-04-24T12:00:00Z
+**User Input**: "Lets to continue with Unit 2"
+**AI Response**: Session resumed. Loaded aidlc-state.md (Unit 1 complete, Unit 2 pending), all inception artifacts (unit-of-work.md, unit-of-work-story-map.md, stories.md, component-methods.md), Unit 0 and Unit 1 functional design artifacts, current Prisma schema. Starting Functional Design stage for Unit 2 (Campaigns, Ideas, Categories).
+**Context**: CONSTRUCTION - Session Resumption. Starting per-unit loop for Unit 2.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Functional Design Plan Created
+**Timestamp**: 2026-04-24T12:01:00Z
+**AI Response**: Created functional design plan for Unit 2 with 8 clarifying questions covering campaign creation validation, idea submission constraints, draft editing scope, file storage strategy, campaign-category association, idea listing visibility, campaign cron frequency, and file type/size validation. Awaiting user answers.
+**Context**: CONSTRUCTION - Functional Design, Unit 2. Steps 1-4 complete.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Functional Design Answers Received
+**Timestamp**: 2026-04-24T12:02:00Z
+**User Input**: "I have answered all questions"
+User answers in campaigns-ideas-categories-functional-design-plan.md:
+Q1: A (Any future timestamp — even 1 minute from now)
+Q2: C (Configurable limit per campaign — admin sets max ideas per employee)
+Q3: A (All fields can be changed including campaign and category)
+Q4: A (Local file system storage with S3-compatible interface for later migration)
+Q5: C (Keep existing optional campaignId FK — campaign-specific categories + global always available)
+Q6: A (Everyone sees only submitted ideas; drafts are private to the submitter)
+Q7: B (Every 5 minutes cron frequency)
+Q8: C (Max 10 MB per file, max 10 files per idea, allowed types: PNG, JPG, GIF, PDF, DOCX, XLSX)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Proceeding to generate functional design artifacts.
+**Context**: CONSTRUCTION - Functional Design, Unit 2. Step 5 complete — all answers clear.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Functional Design Artifacts Generated
+**Timestamp**: 2026-04-24T12:03:00Z
+**AI Response**: Generated 3 functional design artifacts for Unit 2:
+- domain-entities.md: 1 schema modification (Campaign.maxIdeasPerEmployee), 5 DTOs (CreateCampaignDto, CampaignFilterDto, CreateIdeaDto, DraftIdeaDto/UpdateDraftDto, IdeaFilterDto), 6 response types (CampaignResponse, IdeaResponse, IdeaDetail, FileMetadata, CategorySummary, CampaignSummary, UserSummary), file upload validation constraints (10MB, 10 files, 6 MIME types)
+- business-rules.md: 60+ business rules across 6 categories — Campaign Creation (10 rules), Campaign Listing (6 rules), Campaign Phase Transitions (9 rules), Idea Submission/Drafts (29 rules), File Storage (17 rules), Campaign-Category Association (6 rules). Route protection matrix with 13 endpoints.
+- business-logic-model.md: 14 detailed flow algorithms — Campaign CRUD (3 flows), Automated Phase Transition cron (1 flow), Idea submission/draft/update/submit/listing (7 flows), File upload/download/delete (3 flows). Local file storage config, cron config, Prisma migration, error scenarios table.
+Extension compliance: Security Baseline — N/A (applies at code/infra stages), Property-Based Testing — N/A (applies at code/test stages).
+Awaiting user approval.
+**Context**: CONSTRUCTION - Functional Design, Unit 2. Steps 6-7 complete. Presenting completion message.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Functional Design Approved
+**Timestamp**: 2026-04-24T12:04:00Z
+**User Input**: "All looks ok, continue to next stage"
+**AI Response**: User approved functional design for Unit 2. Proceeding to NFR Requirements stage.
+**Context**: CONSTRUCTION - Functional Design, Unit 2. Step 9 complete. Moving to NFR Requirements.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Requirements Plan Created
+**Timestamp**: 2026-04-24T12:05:00Z
+**AI Response**: Created NFR requirements plan for Unit 2 with 6 clarifying questions covering Multer storage strategy, cron distributed locking, disk space limits, file download serving strategy, search approach for ideas, and cron logging verbosity. Awaiting user answers.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 2. Steps 1-4 complete.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Requirements Answers Received
+**Timestamp**: 2026-04-24T12:06:00Z
+**User Input**: "I have answered all questions"
+User answers in campaigns-ideas-categories-nfr-requirements-plan.md:
+Q1: B (Disk storage in temp directory, then move to final location)
+Q2: A (Single-instance only — no distributed lock needed)
+Q3: A (No application-level disk limit — rely on OS monitoring and per-file/per-idea limits)
+Q4: A (NestJS streams the file directly — simpler, no reverse proxy)
+Q5: A (Simple ILIKE pattern matching — sufficient for < 1000 ideas)
+Q6: A (Log every cron run including "no transitions needed" — easier to verify cron is running)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Proceeding to generate NFR requirements artifacts.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 2. Step 5 complete — all answers clear.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Requirements Artifacts Generated
+**Timestamp**: 2026-04-24T12:07:00Z
+**AI Response**: Generated 2 NFR requirements artifacts for Unit 2:
+- nfr-requirements.md: Security compliance mapping (15 SECURITY rules assessed — 10 compliant, 2 partially applicable, 3 N/A), performance targets (14 endpoints with response time targets, file upload < 2s for 10 MB, cron < 5s for 100 campaigns), reliability patterns (cron resilience with per-campaign error isolation, file storage cleanup in finally blocks, one-transition-per-run idempotency), maintainability (3 modules, testing requirements). Known gaps: no magic bytes validation, no disk space monitoring, no distributed cron lock, local storage not encrypted at rest.
+- tech-stack-decisions.md: No new npm dependencies (Multer built into NestJS, uuid/fs/path from Node.js built-in), Multer disk storage config (temp dir → final location), NestJS StreamableFile for downloads, ILIKE search (Prisma contains insensitive), cron every 5 minutes with every-run logging, 4 new env vars (UPLOAD_DIR, MAX_FILE_SIZE_MB, MAX_FILES_PER_IDEA, CAMPAIGN_TRANSITION_CRON), module file structure.
+Security compliance: SECURITY-01 compliant (local dev caveat), SECURITY-03 compliant (extended), SECURITY-04 compliant (inherited), SECURITY-05 compliant (extended with file validation), SECURITY-08 compliant (extended with object-level auth for drafts/files), SECURITY-09 compliant (filename sanitization, UUID prefix, no directory listing), SECURITY-10 compliant (no new packages), SECURITY-11 compliant (isolated modules, rate limiting), SECURITY-12 compliant (inherited), SECURITY-13 N/A, SECURITY-14 partially applicable (logs ready, alerting deferred), SECURITY-15 compliant (temp file cleanup, cron error isolation).
+Awaiting user approval.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 2. Steps 6-7 complete. Presenting completion message.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Requirements Approved
+**Timestamp**: 2026-04-24T12:08:00Z
+**User Input**: "All looks good, continue to next stage"
+**AI Response**: User approved NFR requirements for Unit 2. Proceeding to NFR Design stage.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 2. Step 9 complete. Moving to NFR Design.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Design Plan Created
+**Timestamp**: 2026-04-24T12:09:00Z
+**AI Response**: Created NFR design plan for Unit 2 with 5 clarifying questions covering file validation timing (Multer callback vs post-write), cron transaction strategy (single vs per-campaign), draft access denial response (404 vs 403), file deletion endpoint strategy (dedicated vs through draft update), and campaign-category association model (direct FK update vs join table). Awaiting user answers.
+**Context**: CONSTRUCTION - NFR Design, Unit 2. Steps 1-4 complete.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Design Answers Received
+**Timestamp**: 2026-04-24T12:10:00Z
+**User Input**: "I have answered all questions"
+User answers in campaigns-ideas-categories-nfr-design-plan.md:
+Q1: A (Multer fileFilter callback — reject early, less disk I/O for invalid files)
+Q2: A (Single transaction for all campaigns — atomic, all succeed or all rollback)
+Q3: B (403 Forbidden — explicit access denied for other users' drafts)
+Q4: A (Dedicated DELETE /files/:id endpoint — simpler client integration)
+Q5: A (Update Category.campaignId directly — simpler, uses existing FK, one campaign per category)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Proceeding to generate NFR design artifacts.
+**Context**: CONSTRUCTION - NFR Design, Unit 2. Step 5 complete — all answers clear.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Design Artifacts Generated
+**Timestamp**: 2026-04-24T12:11:00Z
+**AI Response**: Generated 2 NFR design artifacts for Unit 2:
+- nfr-design-patterns.md: 9 patterns — File Upload Pipeline (Multer disk storage, early MIME rejection in fileFilter, temp→final move, try/finally cleanup), File Download Streaming (NestJS StreamableFile, constant memory, ownership check), Campaign Phase Transition Cron (atomic single transaction for all campaigns, every-run logging, one-transition-per-campaign-per-run), Idea Ownership Access Control (explicit 403 Forbidden for non-owner draft access), Campaign-Category Query (global + campaign-specific union, direct FK update), Filename Sanitization (strip path traversal, null bytes, control chars, UUID prefix), File Deletion (dedicated DELETE endpoint, disk + DB cleanup), Campaign Date Validation (chronological order + future enforcement), Security Event Logging (12 new event types)
+- logical-components.md: 3 new modules — CampaignsModule (controller, service, 2 DTOs, cron, exports CampaignsService), IdeasModule (controller, service, 4 DTOs, imports CampaignsModule), FileStorageModule (controller, service, config, Multer, sanitizeFilename). Module dependency graph (no circular deps). 15 new source files. Prisma migration (Campaign.maxIdeasPerEmployee). 4 new env vars.
+Extension compliance: Security Baseline — SECURITY-05 compliant (Multer fileFilter + DTO validation), SECURITY-08 compliant (ownership checks, 403 for non-owner drafts), SECURITY-09 compliant (filename sanitization, UUID prefix), SECURITY-11 compliant (isolated modules), SECURITY-15 compliant (temp file cleanup, atomic cron transaction). PBT — N/A (applies at code/test stages).
+Awaiting user approval.
+**Context**: CONSTRUCTION - NFR Design, Unit 2. Steps 6-7 complete. Presenting completion message.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — NFR Design Approved
+**Timestamp**: 2026-04-24T12:12:00Z
+**User Input**: "All looks ok, continue to next stage"
+**AI Response**: User approved NFR design for Unit 2. Proceeding to Infrastructure Design stage.
+**Context**: CONSTRUCTION - NFR Design, Unit 2. Step 9 complete. Moving to Infrastructure Design.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Infrastructure Design Plan Created
+**Timestamp**: 2026-04-24T12:13:00Z
+**AI Response**: Created infrastructure design plan for Unit 2 with 3 clarifying questions covering uploads directory strategy (host vs Docker volume), deferred S3 planning depth, and Swagger documentation for file upload endpoints. Awaiting user answers.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 2. Steps 1-4 complete.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Infrastructure Design Answers Received
+**Timestamp**: 2026-04-24T12:14:00Z
+**User Input**: "I have answered all questions"
+User answers in campaigns-ideas-categories-infrastructure-design-plan.md:
+Q1: A (Host directory only — NestJS runs on host, uploads/ is a regular directory)
+Q2: B (Defer all S3 planning entirely — just note "local storage, S3 migration later")
+Q3: A (Update Swagger now — include file upload schema with @ApiConsumes and @ApiBody decorators)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Proceeding to generate infrastructure design artifacts.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 2. Step 5 complete — all answers clear.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Infrastructure Design Artifacts Generated
+**Timestamp**: 2026-04-24T12:15:00Z
+**AI Response**: Generated 2 infrastructure design artifacts for Unit 2:
+- infrastructure-design.md: Local file storage (uploads/ host directory, gitignored, auto-created on startup), no Docker Compose changes, .env.example updated with 4 new vars (UPLOAD_DIR, MAX_FILE_SIZE_MB, MAX_FILES_PER_IDEA, CAMPAIGN_TRANSITION_CRON), Prisma migration strategy (Campaign.maxIdeasPerEmployee), Swagger documentation with multipart/form-data schema for file upload, S3 deferred entirely, no new CDK stacks, $0 additional cost.
+- deployment-architecture.md: Local dev architecture diagram (PostgreSQL + NestJS + uploads/ directory), file upload request flow (Multer → validation → storage → DB), cron request flow (query → atomic transaction → log), API endpoint map (13 new endpoints, 27 total), database schema state (12 models, Campaign.maxIdeasPerEmployee added), deferred production architecture sketch (S3 bucket added to diagram).
+Security compliance: SECURITY-01 compliant (local uploads unencrypted, dev only), SECURITY-05 compliant (Multer + DTO + Swagger), SECURITY-08 compliant (ownership checks), SECURITY-09 compliant (gitignored, sanitized), SECURITY-10 compliant (no new images), SECURITY-15 compliant (temp cleanup, atomic cron).
+Awaiting user approval.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 2. Steps 6-7 complete. Presenting completion message.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Infrastructure Design Approved
+**Timestamp**: 2026-04-24T12:16:00Z
+**User Input**: "All looks ok, continue to next stage"
+**AI Response**: User approved infrastructure design for Unit 2. Proceeding to Code Generation stage.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 2. Step 9 complete. Moving to Code Generation.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Code Generation Plan Created
+**Timestamp**: 2026-04-24T12:17:00Z
+**AI Response**: Created code generation plan for Unit 2 with 17 steps covering: Prisma schema update + migration, env validation update, file storage config + utilities, CampaignsModule (DTOs, service with cron, controller, module), IdeasModule (4 DTOs, service, controller, module), FileStorageModule (service, controller with Multer/Swagger, module), AppModule update + .gitignore, unit tests (6 test files), and documentation. Total: ~23 new files + 4 modified files. All 6 stories (US-08 to US-13) covered. Awaiting user approval before proceeding to generation.
+**Context**: CONSTRUCTION - Code Generation, Unit 2. Part 1 (Planning) Steps 1-6 complete. Presenting plan for approval.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Code Generation Plan Approved
+**Timestamp**: 2026-04-24T12:18:00Z
+**User Input**: "All looks ok, continue"
+**AI Response**: User approved code generation plan. Proceeding to Part 2 — Generation. Executing steps 1-17.
+**Context**: CONSTRUCTION - Code Generation, Unit 2. Part 1 complete. Starting Part 2 — Generation.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Code Generation Complete
+**Timestamp**: 2026-04-24T12:19:00Z
+**AI Response**: Code generation complete for Unit 2. All 17 steps executed, all checkboxes marked [x]. Generated 23 new files + modified 4 existing files:
+- Campaigns Module: 5 source files (controller, service with cron, module, 2 DTOs)
+- Ideas Module: 6 source files (controller, service, module, 4 DTOs)
+- File Storage Module: 4 source files (controller, service, module, config with sanitizeFilename)
+- Unit Tests: 6 test files (campaigns service/controller, ideas service/controller, file-storage service/controller)
+- Modified: schema.prisma (Campaign.maxIdeasPerEmployee), env.validation.ts (4 new vars), app.module.ts (3 new modules), .gitignore (uploads/), .env.example (Unit 2 vars)
+- Prisma Client regenerated successfully
+All 6 stories (US-08 to US-13) covered. All diagnostics clean.
+Security compliance: SECURITY-05 (Multer fileFilter + DTO validation), SECURITY-08 (ownership checks, 403 for non-owner), SECURITY-09 (filename sanitization), SECURITY-15 (temp file cleanup).
+Awaiting user approval.
+**Context**: CONSTRUCTION - Code Generation, Unit 2. Part 2 complete. Presenting completion message.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Code Generation Bug Fix
+**Timestamp**: 2026-04-24T12:20:00Z
+**User Input**: "In file storage module we are not using multer library, this library is recommended directly by nestjs docs. Use it and update module code"
+**AI Response**: Installed `multer` as production dependency and `@types/multer` as dev dependency. The code was already using Multer correctly (diskStorage, MulterModule, FileInterceptor, Express.Multer.File types) — the packages just needed to be explicitly listed in package.json. All diagnostics clean after install.
+**Context**: CONSTRUCTION - Code Generation, Unit 2. Bug fix during review.
+
+---
+
+## Construction Phase — Unit 2: Campaigns, Ideas, Categories — Code Generation Approved
+**Timestamp**: 2026-04-24T12:21:00Z
+**User Input**: "All looks ok, contine"
+**AI Response**: User approved code generation for Unit 2 (with multer fix applied). Proceeding to Build and Test stage.
+**Context**: CONSTRUCTION - Code Generation, Unit 2. Step 16 complete. Moving to Build and Test.
+
+---
+
+## Construction Phase — Build and Test (Unit 2) Complete
+**Timestamp**: 2026-04-24T12:22:00Z
+**Build Status**: Ready
+**Test Status**: Ready (~40 unit tests, 9 integration scenarios, 4 performance baselines)
+**Files Generated**:
+- unit2-build-instructions.md — build steps, migration, prerequisites, troubleshooting
+- unit2-unit-test-instructions.md — 6 test suites, ~40 tests, coverage instructions
+- unit2-integration-test-instructions.md — 9 manual scenarios (campaign lifecycle, idea submission, draft CRUD, file upload/download/delete, access control, limits, category availability)
+- unit2-performance-test-instructions.md — 4 baseline tests (campaign listing, idea search, file upload 10 MB, file download streaming)
+- unit2-build-and-test-summary.md — overall summary
+Awaiting user approval.
+**Context**: CONSTRUCTION - Build and Test, Unit 2. Steps 1-7 complete. Presenting completion message.
+
+---
+
+## Construction Phase — Build and Test (Unit 2) Approved
+**Timestamp**: 2026-04-24T12:23:00Z
+**User Input**: "All looks ok, dont start with unit 3 yet"
+**AI Response**: User approved build and test for Unit 2. Unit 2 (Campaigns, Ideas, Categories) is fully complete. User requested to NOT proceed to Unit 3 yet.
+**Context**: CONSTRUCTION - Build and Test, Unit 2 complete. Pausing before Unit 3.
+
+---

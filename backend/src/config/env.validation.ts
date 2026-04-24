@@ -16,4 +16,8 @@ export const envValidationSchema = Joi.object({
   MAX_LOGIN_ATTEMPTS: Joi.number().min(1).max(100).default(5),
   DEFAULT_USER_PASSWORD: Joi.string().min(8).default('ChangeMe123!'),
   SESSION_CLEANUP_CRON: Joi.string().default('0 * * * *'),
+  UPLOAD_DIR: Joi.string().default('./uploads'),
+  MAX_FILE_SIZE_MB: Joi.number().positive().default(10),
+  MAX_FILES_PER_IDEA: Joi.number().positive().default(10),
+  CAMPAIGN_TRANSITION_CRON: Joi.string().default('*/5 * * * *'),
 });
