@@ -1,0 +1,7 @@
+dist/
+node_modules/
+coverage/
+.env
+*.js.map
+*.d.ts
+!jest.config.ts
