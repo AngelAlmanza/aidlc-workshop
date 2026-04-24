@@ -72,30 +72,30 @@ C) Minimum length (8 chars) only — skip breached password check for this versi
 ## Execution Plan
 
 ### Phase 1: Authentication Business Logic
-- [ ] Design login flow (credential validation, session creation, brute-force tracking)
-- [ ] Design first-login forced password change flow
-- [ ] Design password change flow (regular)
-- [ ] Design logout flow (session invalidation)
-- [ ] Design session validation middleware
-- [ ] Design brute-force protection mechanism
+- [x] Design login flow (credential validation, session creation, brute-force tracking)
+- [x] Design first-login forced password change flow
+- [x] Design password change flow (regular)
+- [x] Design logout flow (session invalidation)
+- [x] Design session validation middleware
+- [x] Design brute-force protection mechanism
 
 ### Phase 2: User Management Business Logic
-- [ ] Design user registration flow (admin creates user with default password)
-- [ ] Design user deactivation flow (set active=false, invalidate sessions)
-- [ ] Design role change flow (update role, invalidate sessions)
-- [ ] Design user listing with filters (active/deactivated, role)
-- [ ] Design user profile retrieval
+- [x] Design user registration flow (admin creates user with default password)
+- [x] Design user deactivation flow (set active=false, invalidate sessions)
+- [x] Design role change flow (update role, invalidate sessions)
+- [x] Design user listing with filters (active/deactivated, role)
+- [x] Design user profile retrieval
 
 ### Phase 3: RBAC and Guards
-- [ ] Design role-based access control guard (RolesGuard)
-- [ ] Design authentication guard (AuthGuard — session validation)
-- [ ] Design route protection matrix (which roles access which endpoints)
+- [x] Design role-based access control guard (RolesGuard)
+- [x] Design authentication guard (AuthGuard — session validation)
+- [x] Design route protection matrix (which roles access which endpoints)
 
 ### Phase 4: Category Management Business Logic
-- [ ] Design category CRUD operations
-- [ ] Design category deactivation (soft delete)
-- [ ] Design category validation (unique name, in-use check)
+- [x] Design category CRUD operations
+- [x] Design category deactivation (soft delete)
+- [x] Design category validation (unique name, in-use check)
 
-### Phase 5: System Settings (if applicable per Q5)
-- [ ] Design system settings storage and retrieval
-- [ ] Design settings update flow
+### Phase 5: System Settings (Q5 = B: Environment Variables Only)
+- [x] Design system settings storage and retrieval — env vars only, no DB table
+- [x] Design settings update flow — requires app restart, no runtime API

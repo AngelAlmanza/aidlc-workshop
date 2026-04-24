@@ -1,6 +1,6 @@
-export { ApiResponse } from './api-response.interface';
-export {
+export type { ApiResponse } from './api-response.interface';
+export type {
   PaginatedResponse,
   PaginationMeta,
 } from './paginated-response.interface';
-export { ApiErrorResponse } from './api-error-response.interface';
+export type { ApiErrorResponse } from './api-error-response.interface';

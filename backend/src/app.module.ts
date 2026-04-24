@@ -1,10 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import { PrismaModule } from './prisma/prisma.module';
 import { CommonModule } from './common/common.module';
 import { HealthModule } from './health/health.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { CategoriesModule } from './categories/categories.module';
 import { envValidationSchema } from './config/env.validation';
 
 @Module({
@@ -22,6 +26,7 @@ import { envValidationSchema } from './config/env.validation';
         level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
       },
     }),
+    ScheduleModule.forRoot(),
     ThrottlerModule.forRoot([
       {
         name: 'general',
@@ -37,6 +42,9 @@ import { envValidationSchema } from './config/env.validation';
     PrismaModule,
     CommonModule,
     HealthModule,
+    AuthModule,
+    UsersModule,
+    CategoriesModule,
   ],
 })
 export class AppModule {}

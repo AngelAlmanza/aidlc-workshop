@@ -12,4 +12,8 @@ export const envValidationSchema = Joi.object({
   RATE_LIMIT_AUTH: Joi.number().positive().default(10),
   ADMIN_SEED_EMAIL: Joi.string().email().optional(),
   ADMIN_SEED_PASSWORD: Joi.string().optional(),
+  BCRYPT_SALT_ROUNDS: Joi.number().min(4).max(31).default(10),
+  MAX_LOGIN_ATTEMPTS: Joi.number().min(1).max(100).default(5),
+  DEFAULT_USER_PASSWORD: Joi.string().min(8).default('ChangeMe123!'),
+  SESSION_CLEANUP_CRON: Joi.string().default('0 * * * *'),
 });

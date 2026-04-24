@@ -440,3 +440,240 @@ Awaiting user approval.
 **Context**: CONSTRUCTION - Functional Design, Unit 1. Steps 1-4 complete.
 
 ---
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Functional Design Answers Received
+**Timestamp**: 2026-04-24T00:00:00Z
+**User Input**: "Let's continue with unit 1, I have answered all questions"
+User answers in auth-users-admin-functional-design-plan.md:
+Q1: C (Permanent lockout — admin must manually unlock the account)
+Q2: C (Give the user a choice: "Log out of all other devices?" checkbox during password change)
+Q3: A (A fixed default password ChangeMe123! for all new users — same as admin seed)
+Q4: C (Global categories only, but add a campaignId optional FK on Category for future use)
+Q5: B (Environment variables only — no database settings table)
+Q6: C (Minimum length 8 chars only — skip breached password check for this version)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Proceeding to generate functional design artifacts.
+**Context**: CONSTRUCTION - Functional Design, Unit 1. Step 5 complete — all answers clear.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Functional Design Artifacts Generated
+**Timestamp**: 2026-04-24T00:01:00Z
+**AI Response**: Generated 3 functional design artifacts for Unit 1:
+- domain-entities.md: 1 new entity (LoginAttempt for brute-force tracking), 1 schema modification (Category.campaignId optional FK), 7 DTOs (LoginDto, ChangePasswordDto, CreateUserDto, UserFilterDto, ChangeRoleDto, CreateCategoryDto, UpdateCategoryDto), 2 response types (SessionResponse, UserProfile)
+- business-rules.md: 50+ business rules across 7 categories — Authentication (9 rules), Brute-Force Protection (7 rules), Logout (2 rules), Session Validation (4 rules), Password (10 rules), User Management (24 rules), RBAC (5 rules), Category Management (10 rules), System Settings (5 rules). Route protection matrix with 14 endpoints.
+- business-logic-model.md: 9 detailed flow algorithms — Login (7-step), First Login Password Change (4-step), Regular Password Change (6-step), Logout (2-step), Session Validation AuthGuard (7-step), Brute-Force Lockout Check, Admin Unlock, User Registration/Deactivation/Activation/Role Change/Listing/Profile, RBAC guard chain, Category CRUD (4 flows), unified password change endpoint logic, Prisma schema changes (new LoginAttempt model + Category.campaignId).
+Extension compliance: Security Baseline — N/A (applies at code/infra stages), Property-Based Testing — N/A (applies at code/test stages).
+Awaiting user approval.
+**Context**: CONSTRUCTION - Functional Design, Unit 1. Steps 6-7 complete. Presenting completion message.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Functional Design Approved
+**Timestamp**: 2026-04-24T00:02:00Z
+**User Input**: "all looks ok, contine to next stage"
+**AI Response**: User approved functional design for Unit 1. Proceeding to NFR Requirements stage.
+**Context**: CONSTRUCTION - Functional Design, Unit 1. Step 9 complete. Moving to NFR Requirements.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Requirements Plan Created
+**Timestamp**: 2026-04-24T00:03:00Z
+**AI Response**: Created NFR requirements plan for Unit 1 with 6 clarifying questions covering session token delivery mechanism, password hashing cost factor, session cleanup strategy, audit logging for security events, MFA for admin accounts, and rate limiting granularity. Awaiting user answers.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 1. Steps 1-4 complete.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Requirements Answers Received
+**Timestamp**: 2026-04-24T00:04:00Z
+**User Input**: "I have answered all questions"
+User answers in auth-users-admin-nfr-requirements-plan.md:
+Q1: B (Response body only — client stores token and sends via Authorization: Bearer header)
+Q2: A (bcrypt cost factor 10 — standard, ~100ms per hash)
+Q3: A (Scheduled cron job — every hour, delete expired sessions)
+Q4: A (Structured application logs only — pino JSON lines, query via CloudWatch)
+Q5: B (Defer MFA to future unit — document as known gap with mitigation)
+Q6: A (Per-IP rate limiting only — sufficient for small user base)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Proceeding to generate NFR requirements artifacts.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 1. Step 5 complete — all answers clear.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Requirements Artifacts Generated
+**Timestamp**: 2026-04-24T00:05:00Z
+**AI Response**: Generated 2 NFR requirements artifacts for Unit 1:
+- nfr-requirements.md: Security compliance mapping (12 SECURITY rules assessed — 9 compliant, 1 partially compliant with documented gap, 1 partially applicable, 1 N/A), performance targets (11 endpoints with response time targets, bcrypt ~100ms overhead, session validation < 15ms), reliability patterns (hourly session cleanup cron, 14 auth-specific error handling scenarios, timing attack prevention), maintainability (module organization, testing requirements). Known gaps: MFA deferred (SECURITY-12), breached password check deferred, alerting deferred to infrastructure.
+- tech-stack-decisions.md: No new external dependencies (all from Unit 0), session token config (Bearer header, 256-bit random, 8h expiry), password config (bcrypt cost 10, min 8 chars), rate limiting (per-IP, 10/min auth, 100/min general), session cleanup (hourly cron), audit logging (structured pino JSON only), MFA deferred decision, 4 new env vars (BCRYPT_SALT_ROUNDS, MAX_LOGIN_ATTEMPTS, DEFAULT_USER_PASSWORD, SESSION_CLEANUP_CRON), module file structure.
+Security compliance: SECURITY-01 compliant, SECURITY-03 compliant (extended), SECURITY-04 compliant, SECURITY-05 compliant (extended), SECURITY-08 compliant (fully implemented), SECURITY-09 compliant, SECURITY-10 compliant, SECURITY-11 compliant, SECURITY-12 partially compliant (MFA deferred — documented gap with mitigations), SECURITY-13 N/A, SECURITY-14 partially applicable (logs ready, alerting deferred), SECURITY-15 compliant.
+Awaiting user approval.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 1. Steps 6-7 complete. Presenting completion message.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Requirements Approved
+**Timestamp**: 2026-04-24T00:06:00Z
+**User Input**: "all looks ok, contine to next stage"
+**AI Response**: User approved NFR requirements for Unit 1. Proceeding to NFR Design stage.
+**Context**: CONSTRUCTION - NFR Requirements, Unit 1. Step 9 complete. Moving to NFR Design.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Design Plan Created
+**Timestamp**: 2026-04-24T00:07:00Z
+**AI Response**: Created NFR design plan for Unit 1 with 4 clarifying questions covering token extraction strategy, password change guard enforcement, category uniqueness case sensitivity, and guard registration strategy. Awaiting user answers.
+**Context**: CONSTRUCTION - NFR Design, Unit 1. Steps 1-4 complete.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Design Answers Received
+**Timestamp**: 2026-04-24T00:08:00Z
+**User Input**: "I have answered all questions"
+User answers in auth-users-admin-nfr-design-plan.md:
+Q1: A (Authorization header only — Bearer token, simplest standard REST approach)
+Q2: C (Inside AuthGuard — keeps all auth logic in one place with clear error response)
+Q3: C (Application-level LOWER() check sufficient — DB unique constraint catches exact duplicates as safety net)
+Q4: B (Per-controller decoration — more explicit, requires adding guards to every controller)
+**AI Response**: All answers validated. No contradictions or ambiguities detected. Q4 changes guard registration from global APP_GUARD to per-controller — design will use @UseGuards(AuthGuard, RolesGuard) on each controller. Proceeding to generate NFR design artifacts.
+**Context**: CONSTRUCTION - NFR Design, Unit 1. Step 5 complete — all answers clear.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Design Artifacts Generated
+**Timestamp**: 2026-04-24T00:09:00Z
+**AI Response**: Generated 2 NFR design artifacts for Unit 1:
+- nfr-design-patterns.md: 10 patterns — AuthGuard (Bearer token extraction, session validation, password change enforcement in single guard), RolesGuard (metadata-based role check), Per-Controller Guard Registration (explicit @UseGuards per controller, not global APP_GUARD), Custom Decorators (@Public, @Roles, @CurrentUser, @CurrentSessionId), Session Management (creation, hourly cleanup cron, bulk invalidation, selective invalidation), Security Event Logging (13 event types, structured JSON, warn level for security events), Timing Attack Prevention (dummy bcrypt hash for non-existent emails), Brute-Force Lockout Check (consecutive failure counting via LoginAttempt table), Rate Limiting Activation (10/min auth, 100/min general, per-controller ThrottlerGuard), Category Uniqueness (Prisma mode: 'insensitive' for case-insensitive check)
+- logical-components.md: 3 new modules — AuthModule (controller, service, 2 guards, 4 decorators, 2 DTOs, exports guards+decorators), UsersModule (controller, service, 3 DTOs, 7 routes), CategoriesModule (controller, service, 2 DTOs, 4 routes). Module dependency graph (no circular deps). 20 new source files. Prisma migration required (LoginAttempt model + Category.campaignId).
+Extension compliance: Security Baseline — SECURITY-08 compliant (per-controller guards, deny-by-default via explicit decoration), SECURITY-11 compliant (auth logic isolated in AuthModule), SECURITY-12 partially compliant (MFA deferred — documented gap), SECURITY-15 compliant (guards fail closed). PBT — N/A (applies at code/test stages).
+Awaiting user approval.
+**Context**: CONSTRUCTION - NFR Design, Unit 1. Steps 6-7 complete. Presenting completion message.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — NFR Design Approved
+**Timestamp**: 2026-04-24T00:10:00Z
+**User Input**: "All looks ok, continue to next stage"
+**AI Response**: User approved NFR design for Unit 1. Proceeding to Infrastructure Design stage.
+**Context**: CONSTRUCTION - NFR Design, Unit 1. Step 9 complete. Moving to Infrastructure Design.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Infrastructure Design Plan Created
+**Timestamp**: 2026-04-24T00:11:00Z
+**AI Response**: Created infrastructure design plan for Unit 1 with 5 clarifying questions covering compute service selection (ECS Fargate vs EC2 vs App Runner vs defer), container registry (ECR vs Docker Hub vs defer), HTTPS certificate management (ACM vs self-signed vs defer), application secrets strategy (Secrets Manager vs ECS env vars vs mixed), and logging infrastructure (CloudWatch Logs vs defer). Awaiting user answers.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 1. Steps 1-4 complete.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Infrastructure Design Answers Received
+**Timestamp**: 2026-04-24T00:12:00Z
+**User Input**: "I have answered all questions"
+User answers in auth-users-admin-infrastructure-design-plan.md:
+Q1: D (Defer production compute — continue with local Docker only for now, design compute later)
+Q2: C (Defer — no container image needed yet if compute is deferred)
+Q3: C (Defer — no ALB needed yet if compute is deferred)
+Q4: Custom ("For now all secrets will be in .env file, later we'll choose them")
+Q5: B (Defer logging infrastructure — local stdout is sufficient for now)
+**AI Response**: All answers validated. No ambiguities detected. User defers all production infrastructure (ECS, ECR, ALB, ACM, CloudWatch). Unit 1 infrastructure is local-only: Docker Compose + .env file for all configuration. Proceeding to generate infrastructure design artifacts.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 1. Step 5 complete — all answers clear.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Infrastructure Design Artifacts Generated
+**Timestamp**: 2026-04-24T00:13:00Z
+**AI Response**: Generated 2 infrastructure design artifacts for Unit 1:
+- infrastructure-design.md: Production infrastructure fully deferred (ECS, ALB, ECR, ACM, CloudWatch, Secrets Manager). Local-only design: Docker Compose PostgreSQL (unchanged from Unit 0), NestJS dev server on host, all config via .env file (4 new vars: BCRYPT_SALT_ROUNDS, MAX_LOGIN_ATTEMPTS, DEFAULT_USER_PASSWORD, SESSION_CLEANUP_CRON). Dockerfile created for future containerization (multi-stage, node:20-alpine). Prisma migration strategy for LoginAttempt + Category.campaignId. Updated startup sequence. No new CDK stacks. $0 additional cost.
+- deployment-architecture.md: Local dev architecture diagram (Docker Compose + NestJS host process), request flow diagram (ThrottlerGuard → AuthGuard → RolesGuard → Controller → Service → Prisma → PostgreSQL), API endpoint map (14 endpoints across /health, /auth, /users, /categories), database schema state (12 models after Unit 1), deferred production architecture sketch (ALB → ECS Fargate → RDS).
+Security compliance: SECURITY-01 compliant (Unit 0), SECURITY-07 compliant (Unit 0), SECURITY-09 compliant (.env gitignored), SECURITY-10 compliant (pinned Dockerfile), SECURITY-12 compliant (local), SECURITY-14 deferred.
+Awaiting user approval.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 1. Steps 6-7 complete. Presenting completion message.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Infrastructure Design Approved
+**Timestamp**: 2026-04-24T00:14:00Z
+**User Input**: "All looks ok, continue with next stage"
+**AI Response**: User approved infrastructure design for Unit 1. Proceeding to Code Generation stage.
+**Context**: CONSTRUCTION - Infrastructure Design, Unit 1. Step 9 complete. Moving to Code Generation.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Code Generation Plan Created
+**Timestamp**: 2026-04-24T00:15:00Z
+**AI Response**: Created code generation plan for Unit 1 with 16 steps covering: Prisma schema update + migration (LoginAttempt model, Category.campaignId), Auth DTOs, AuthService (9 methods including login, lockout, session management, password change, cron cleanup), AuthController (3 endpoints), Guards (AuthGuard, RolesGuard), Decorators (4), AuthModule registration, Users DTOs (3), UsersService (10 methods), UsersController (7 endpoints), UsersModule, Categories DTOs (2), CategoriesService (4 methods), CategoriesController (4 endpoints), CategoriesModule, Dockerfile, unit tests (8 test files), and documentation. Total: ~30 source files + 8 test files + 1 Dockerfile. All 9 stories (US-01 to US-07, US-27, US-28) covered. Awaiting user approval before proceeding to generation.
+**Context**: CONSTRUCTION - Code Generation, Unit 1. Part 1 (Planning) Steps 1-6 complete. Presenting plan for approval.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Code Generation Plan Approved
+**Timestamp**: 2026-04-24T00:16:00Z
+**User Input**: "all look ok, continue"
+**AI Response**: User approved code generation plan. Proceeding to Part 2 — Generation. Executing steps 1-16.
+**Context**: CONSTRUCTION - Code Generation, Unit 1. Part 1 complete. Starting Part 2 — Generation.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Code Generation Complete
+**Timestamp**: 2026-04-24T00:17:00Z
+**AI Response**: Code generation complete for Unit 1. All 16 steps executed, all checkboxes marked [x]. Generated 30 new files + modified 5 existing files:
+- Auth Module: 12 source files (controller, service, 2 guards, 4 decorators, 3 DTOs)
+- Users Module: 6 source files (controller, service, module, 3 DTOs)
+- Categories Module: 5 source files (controller, service, module, 2 DTOs)
+- Infrastructure: 1 Dockerfile (multi-stage, node:20-alpine)
+- Unit Tests: 8 test files (auth service, auth controller, auth guard, roles guard, users service, users controller, categories service, categories controller)
+- Modified: schema.prisma (LoginAttempt + Category.campaignId), app.module.ts (ScheduleModule + 3 modules), env.validation.ts (4 new vars), .env.example, package.json (@nestjs/schedule + jest aliases)
+All 9 stories (US-01 to US-07, US-27, US-28) covered.
+Security compliance: SECURITY-03/05/08/09/11/12/15 addressed in generated code.
+Awaiting user approval.
+**Context**: CONSTRUCTION - Code Generation, Unit 1. Part 2 complete. Presenting completion message.
+
+---
+
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Code Generation Bug Fix
+**Timestamp**: 2026-04-24T00:18:00Z
+**User Input**: "When I try to send a request to any endpoint with authguard the api it's not taken token, check swagger config and auth guard, the token should be in Authorization header and must use Bearer"
+**AI Response**: Fixed two issues: (1) Removed duplicate express.json() middleware in main.ts that was interfering with request processing — NestJS built-in body parser is sufficient. (2) Hardened AuthGuard token extraction to read from both 'authorization' and 'Authorization' header keys, case-insensitive 'bearer' prefix check, and trim whitespace from token.
+**Context**: CONSTRUCTION - Code Generation, Unit 1. Bug fix during review.
+
+---
+
+## Construction Phase — Unit 1: Auth, Users, Admin — Code Generation Approved
+**Timestamp**: 2026-04-24T00:19:00Z
+**User Input**: "All looks good, continue to next stage"
+**AI Response**: User approved code generation for Unit 1 (with Swagger addition and auth guard fix). Proceeding to Build and Test stage.
+**Context**: CONSTRUCTION - Code Generation, Unit 1. Step 16 complete. Moving to Build and Test.
+
+---
+
+
+## Construction Phase — Build and Test (Unit 1) Complete
+**Timestamp**: 2026-04-24T00:20:00Z
+**Build Status**: Ready
+**Test Status**: Ready (45 unit tests across 8 suites, 9 integration scenarios, 4 performance baselines)
+**Files Generated**:
+- unit1-build-instructions.md — build steps, migration, prerequisites, troubleshooting
+- unit1-unit-test-instructions.md — 8 test suites, ~45 tests, coverage instructions
+- unit1-integration-test-instructions.md — 9 manual scenarios (login, password change, lockout, deactivation, role change, RBAC, categories, logout other sessions, session expiry)
+- unit1-performance-test-instructions.md — 4 baseline tests (login timing, session overhead, pagination, rate limiting)
+- unit1-build-and-test-summary.md — overall summary
+Awaiting user approval.
+**Context**: CONSTRUCTION - Build and Test, Unit 1. Steps 1-7 complete. Presenting completion message.
+
+---
+

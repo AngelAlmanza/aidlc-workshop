@@ -91,6 +91,7 @@ model Campaign {
 
   createdBy    User                   @relation("CampaignCreator", fields: [createdById], references: [id], onDelete: Restrict)
   ideas        Idea[]
+  categories   Category[]             @relation("CampaignCategories")
   phaseHistory CampaignPhaseHistory[]
   recognitions Recognition[]
 
@@ -116,13 +117,28 @@ model Category {
   name        String    @unique
   description String?
   active      Boolean   @default(true)
+  campaignId  String?
   deletedAt   DateTime? @db.Timestamp(0)
   createdAt   DateTime  @default(now()) @db.Timestamp(0)
   updatedAt   DateTime  @updatedAt @db.Timestamp(0)
 
-  ideas Idea[]
+  campaign Campaign? @relation("CampaignCategories", fields: [campaignId], references: [id])
+  ideas    Idea[]
 
   @@index([active])
+  @@index([campaignId])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  success   Boolean
+  ipAddress String?
+  createdAt DateTime @default(now()) @db.Timestamp(0)
+
+  @@index([email])
+  @@index([createdAt])
+  @@index([email, success, createdAt])
 }
 
 model Idea {
