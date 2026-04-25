@@ -8,16 +8,17 @@ import {
 import { Reflector } from '@nestjs/core';
 import { PrismaService } from '../../prisma/prisma.service';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
+import { SessionValidationService } from '../session-validation.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
+    private readonly sessionValidation: SessionValidationService,
     private readonly prisma: PrismaService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    // Check @Public() decorator
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
       context.getHandler(),
       context.getClass(),
@@ -29,7 +30,8 @@ export class AuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
 
     // Extract Bearer token from Authorization header
-    const authHeader: string = request.headers?.authorization || request.headers?.Authorization || '';
+    const authHeader: string =
+      request.headers?.authorization || request.headers?.Authorization || '';
     if (!authHeader || !authHeader.toLowerCase().startsWith('bearer ')) {
       throw new UnauthorizedException();
     }
@@ -38,37 +40,11 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException();
     }
 
-    // Look up session
-    const session = await this.prisma.session.findUnique({
-      where: { token },
-    });
-    if (!session) {
-      throw new UnauthorizedException();
-    }
-
-    // Check expiry
-    if (session.expiresAt <= new Date()) {
-      await this.prisma.session.delete({ where: { id: session.id } }).catch(() => {});
-      throw new UnauthorizedException();
-    }
-
-    // Load user
-    const user = await this.prisma.user.findFirst({
-      where: { id: session.userId, deletedAt: null },
-    });
-    if (!user) {
-      await this.prisma.session.delete({ where: { id: session.id } }).catch(() => {});
-      throw new UnauthorizedException();
-    }
-
-    // Check active
-    if (!user.active) {
-      await this.prisma.session.delete({ where: { id: session.id } }).catch(() => {});
-      throw new UnauthorizedException();
-    }
+    // Validate token via shared service
+    const result = await this.sessionValidation.validateToken(token);
 
     // Check password change requirement
-    if (user.requiresPasswordChange) {
+    if (result.requiresPasswordChange) {
       const path: string = request.url || request.path || '';
       const isPasswordChangeRoute = path.includes('/auth/change-password');
       const isLogoutRoute = path.includes('/auth/logout');
@@ -81,9 +57,16 @@ export class AuthGuard implements CanActivate {
       }
     }
 
-    // Attach to request
+    // Load full user for request attachment (controllers expect full User object)
+    const user = await this.prisma.user.findFirst({
+      where: { id: result.userId, deletedAt: null },
+    });
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+
     request.user = user;
-    request.sessionId = session.id;
+    request.sessionId = result.sessionId;
 
     return true;
   }

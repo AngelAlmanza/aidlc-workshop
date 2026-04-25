@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { ConfigService } from '@nestjs/config';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCampaignDto } from './dto/create-campaign.dto';
 import { CampaignFilterDto } from './dto/campaign-filter.dto';
@@ -18,6 +19,7 @@ export class CampaignsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
+    private readonly eventEmitter: EventEmitter2,
   ) {}
 
   async create(dto: CreateCampaignDto, adminId: string) {
@@ -198,6 +200,16 @@ export class CampaignsService {
           });
         }
       });
+
+      // Emit events for closed campaigns (after transaction commits)
+      for (const campaign of campaigns) {
+        const newPhase = phaseMap[campaign.phase];
+        if (newPhase === CampaignPhase.CLOSED) {
+          this.eventEmitter.emit('campaign.closed', {
+            campaignId: campaign.id,
+          });
+        }
+      }
 
       this.logger.log({
         event: 'CAMPAIGN_CRON_RUN',

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { LoggerModule } from 'nestjs-pino';
 import { PrismaModule } from './prisma/prisma.module';
 import { CommonModule } from './common/common.module';
@@ -12,6 +13,12 @@ import { CategoriesModule } from './categories/categories.module';
 import { CampaignsModule } from './campaigns/campaigns.module';
 import { IdeasModule } from './ideas/ideas.module';
 import { FileStorageModule } from './file-storage/file-storage.module';
+import { EvaluationsModule } from './evaluations/evaluations.module';
+import { CommentsModule } from './comments/comments.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { AnalyticsModule } from './analytics/analytics.module';
+import { RecognitionModule } from './recognition/recognition.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { envValidationSchema } from './config/env.validation';
 
 @Module({
@@ -30,6 +37,7 @@ import { envValidationSchema } from './config/env.validation';
       },
     }),
     ScheduleModule.forRoot(),
+    EventEmitterModule.forRoot(),
     ThrottlerModule.forRoot([
       {
         name: 'general',
@@ -51,6 +59,12 @@ import { envValidationSchema } from './config/env.validation';
     CampaignsModule,
     IdeasModule,
     FileStorageModule,
+    EvaluationsModule,
+    CommentsModule,
+    DashboardModule,
+    AnalyticsModule,
+    RecognitionModule,
+    NotificationsModule,
   ],
 })
 export class AppModule {}

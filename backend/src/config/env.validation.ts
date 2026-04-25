@@ -20,4 +20,9 @@ export const envValidationSchema = Joi.object({
   MAX_FILE_SIZE_MB: Joi.number().positive().default(10),
   MAX_FILES_PER_IDEA: Joi.number().positive().default(10),
   CAMPAIGN_TRANSITION_CRON: Joi.string().default('*/5 * * * *'),
+  EMAIL_PROVIDER: Joi.string().valid('console', 'ses').default('console'),
+  SES_SENDER_EMAIL: Joi.string().email().optional(),
+  SES_REGION: Joi.string().default('us-east-1'),
+  ORGANIZATION_NAME: Joi.string().default('Organization'),
+  WS_CORS_ORIGIN: Joi.string().default('http://localhost:3001'),
 });
