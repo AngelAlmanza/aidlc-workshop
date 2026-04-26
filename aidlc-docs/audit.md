@@ -1164,3 +1164,220 @@ Awaiting user approval.
 **Context**: CONSTRUCTION - Build and Test, Unit 3 complete. Pausing before Unit 4.
 
 ---
+
+## Session Resumption — Unit 4 Start
+**Timestamp**: 2026-04-25T00:00:00Z
+**User Input**: "Lets start with unit 4"
+**AI Response**: Resuming CONSTRUCTION phase. Unit 4: Frontend — UI Design and Layout. Starting Functional Design stage for Unit 4.
+**Context**: CONSTRUCTION - Unit 4 Functional Design. Units 0-3 complete. Loading prior artifacts and beginning functional design for the frontend UI unit.
+
+---
+
+## Functional Design — Unit 4 Plan Created
+**Timestamp**: 2026-04-25T00:01:00Z
+**AI Response**: Created functional design plan for Unit 4: Frontend — UI Design and Layout at `aidlc-docs/construction/plans/frontend-ui-design-layout-functional-design-plan.md`. Plan includes 16 execution steps and 12 clarifying questions covering styling approach, build tooling, charting library, form management, navigation layout, responsive design, rich text editor, color theme, badge design, dark mode, real-time indicators, and certificate preview. Awaiting user answers.
+**Context**: CONSTRUCTION - Unit 4 Functional Design, Step 2-4 (Plan creation with questions). Updated aidlc-state.md to reflect Unit 4 in progress.
+
+---
+
+## Functional Design — Unit 4 Answers Received
+**Timestamp**: 2026-04-25T00:02:00Z
+**User Input**: User answered all 12 questions in frontend-ui-design-layout-functional-design-plan.md:
+Q1: A (Tailwind CSS)
+Q2: A (Vite)
+Q3: B (Chart.js with react-chartjs-2)
+Q4: D (React Hook Form + Zod for schema validations)
+Q5: C (Left sidebar only — no top navbar)
+Q6: A (Hamburger menu that slides sidebar in as overlay on mobile)
+Q7: B (React Quill)
+Q8: A (Professional blue theme)
+Q9: A (Icon badges with metallic gradient colors)
+Q10: A (Single light theme only)
+Q11: B ("Live" indicator badge with timestamp of last update)
+Q12: A (Preview modal with certificate rendered, then Download PDF button)
+**AI Response**: All answers clear and unambiguous. No follow-up questions needed. Proceeding to generate functional design artifacts.
+**Context**: CONSTRUCTION - Unit 4 Functional Design, Step 5 (Collect and Analyze Answers).
+
+---
+
+## Functional Design — Unit 4 Artifacts Generated
+**Timestamp**: 2026-04-25T00:03:00Z
+**AI Response**: Generated 4 functional design artifacts for Unit 4: Frontend — UI Design and Layout:
+1. `domain-entities.md` — 14 entity groups: enums, API wrappers, User, Campaign, Category, Idea, Evaluation, Comment, Dashboard, Analytics, Recognition, File, Form DTOs, Navigation/Auth context
+2. `business-rules.md` — 35 business rules (BR-FE-01 to BR-FE-35) covering role-based access, campaign visibility, idea submission, evaluation, dashboard, analytics, recognition, admin, comments, layout/responsive, and shared components
+3. `business-logic-model.md` — 11 logic flow sections: authentication, navigation/routing, campaign browsing, idea submission, evaluation, dashboard/leaderboard, analytics, recognition, admin, comments, mock data strategy
+4. `frontend-components.md` — Complete component hierarchy with props/state/behavior for all 10 features, routing configuration, Tailwind theme, responsive breakpoints, and dependency list
+All plan checkboxes marked complete. Presenting completion message for user approval.
+**Context**: CONSTRUCTION - Unit 4 Functional Design, Steps 6-16 (Artifact generation).
+
+---
+
+## Functional Design — Unit 4 Approved
+**Timestamp**: 2026-04-25T00:04:00Z
+**User Input**: "All looks ok, continue with next stage"
+**AI Response**: Functional design approved. Marking stage complete. Proceeding to NFR Requirements for Unit 4.
+**Context**: CONSTRUCTION - Unit 4 Functional Design, Step 8-9 (Approval and progress update).
+
+---
+
+## NFR Requirements — Unit 4 Plan Created
+**Timestamp**: 2026-04-25T00:05:00Z
+**AI Response**: Created NFR requirements plan for Unit 4: Frontend — UI Design and Layout at `aidlc-docs/construction/plans/frontend-ui-design-layout-nfr-requirements-plan.md`. Plan includes 7 execution steps and 6 clarifying questions covering Lighthouse targets, CSP strategy, accessibility level, bundle optimization, error handling, and XSS sanitization. Awaiting user answers.
+**Context**: CONSTRUCTION - Unit 4 NFR Requirements, Steps 2-4 (Plan creation with questions).
+
+---
+
+## NFR Requirements — Unit 4 Answers Received
+**Timestamp**: 2026-04-25T00:06:00Z
+**User Input**: User answered all 6 questions in frontend-ui-design-layout-nfr-requirements-plan.md:
+Q1: C (No specific Lighthouse target — focus on functional correctness first)
+Q2: A (Backend-only CSP via Helmet headers)
+Q3: C (Minimal accessibility — semantic HTML defaults, ARIA only where needed)
+Q4: C (Defer all bundle optimization to Unit 5)
+Q5: B (Simple ErrorBoundary + console.error)
+Q6: A (Yes — use DOMPurify to sanitize HTML on client side)
+**AI Response**: All answers clear and unambiguous. No follow-up questions needed. Proceeding to generate NFR requirements artifacts.
+**Context**: CONSTRUCTION - Unit 4 NFR Requirements, Step 5 (Collect and Analyze Answers).
+
+---
+
+## NFR Requirements — Unit 4 Artifacts Generated
+**Timestamp**: 2026-04-25T00:07:00Z
+**AI Response**: Generated 2 NFR requirements artifacts for Unit 4: Frontend — UI Design and Layout:
+1. `nfr-requirements.md` — Security compliance for all 15 SECURITY rules (7 compliant, 2 partial, 6 N/A, 0 blocking findings), performance baselines (no Lighthouse target, correctness-first), minimal accessibility (semantic HTML + ARIA where needed), reliability patterns (ErrorBoundary + console.error), maintainability (strict TypeScript, feature-based structure)
+2. `tech-stack-decisions.md` — 20 dependencies documented with versions and rationale, Vite config (no source maps in prod), Tailwind theme config, TypeScript strict config, CSP notes for backend Helmet (React Quill unsafe-inline exception), DOMPurify usage pattern, environment variables, scaffolding command
+All plan checkboxes marked complete. Presenting completion message for user approval.
+**Context**: CONSTRUCTION - Unit 4 NFR Requirements, Steps 6-7 (Artifact generation).
+
+---
+
+## NFR Requirements — Unit 4 Approved
+**Timestamp**: 2026-04-25T00:08:00Z
+**User Input**: "all looks ok, continue with next stage"
+**AI Response**: NFR requirements approved. Marking stage complete. Proceeding to NFR Design for Unit 4.
+**Context**: CONSTRUCTION - Unit 4 NFR Requirements, Step 8-9 (Approval and progress update).
+
+---
+
+## NFR Design — Unit 4 Plan Created
+**Timestamp**: 2026-04-25T00:09:00Z
+**AI Response**: Created NFR design plan for Unit 4: Frontend — UI Design and Layout at `aidlc-docs/construction/plans/frontend-ui-design-layout-nfr-design-plan.md`. Plan includes 9 execution steps and 3 clarifying questions covering mock auth role switching, toast notification architecture, and ErrorBoundary reset behavior. Awaiting user answers.
+**Context**: CONSTRUCTION - Unit 4 NFR Design, Steps 2-4 (Plan creation with questions).
+
+---
+
+## NFR Design — Unit 4 Answers Received
+**Timestamp**: 2026-04-25T00:10:00Z
+**User Input**: User answered all 3 questions in frontend-ui-design-layout-nfr-design-plan.md:
+Q1: A (Dev-only toolbar/dropdown at bottom of screen for role switching)
+Q2: A (React Context + useReducer — ToastProvider wraps app, useToast() hook)
+Q3: B (Full page reload — window.location.reload())
+**AI Response**: All answers clear and unambiguous. No follow-up questions needed. Proceeding to generate NFR design artifacts.
+**Context**: CONSTRUCTION - Unit 4 NFR Design, Step 5 (Collect and Analyze Answers).
+
+---
+
+## NFR Design — Unit 4 Artifacts Generated
+**Timestamp**: 2026-04-25T00:11:00Z
+**AI Response**: Generated 2 NFR design artifacts for Unit 4: Frontend — UI Design and Layout:
+1. `nfr-design-patterns.md` — 9 design patterns: AuthContext + route protection (AuthRoute, RoleBasedRoute, password change enforcement), DOMPurify HTML sanitization (SafeHtml component with strict allowlist), ErrorBoundary (global, full page reload), form validation (RHF + Zod schema composition), responsive layout (sidebar + hamburger overlay), mock data layer (typed static imports + DevToolbar role switcher), toast notification system (React Context + useReducer, auto-dismiss), confirmation dialog (controlled modal), security event logging (console-based)
+2. `logical-components.md` — Full component tree from root, 3 context providers (ErrorBoundary, AuthProvider, ToastProvider), 10 feature module breakdowns with component hierarchies and dependencies, shared component dependency map, module dependency graph, cross-feature dependencies, third-party library integration points
+All plan checkboxes marked complete. Presenting completion message for user approval.
+**Context**: CONSTRUCTION - Unit 4 NFR Design, Steps 6-9 (Artifact generation).
+
+---
+
+## NFR Design — Unit 4 Approved
+**Timestamp**: 2026-04-25T00:12:00Z
+**User Input**: "All looks well, continue to next stage"
+**AI Response**: NFR design approved. Marking stage complete. Proceeding to Infrastructure Design for Unit 4.
+**Context**: CONSTRUCTION - Unit 4 NFR Design, Step 8-9 (Approval and progress update).
+
+---
+
+## Infrastructure Design — Unit 4 Plan Created
+**Timestamp**: 2026-04-25T00:13:00Z
+**AI Response**: Created infrastructure design plan for Unit 4: Frontend — UI Design and Layout at `aidlc-docs/construction/plans/frontend-ui-design-layout-infrastructure-design-plan.md`. Plan includes 6 execution steps and 2 clarifying questions covering monorepo structure and production hosting documentation. Awaiting user answers.
+**Context**: CONSTRUCTION - Unit 4 Infrastructure Design, Steps 2-4 (Plan creation with questions).
+
+---
+
+## Infrastructure Design — Unit 4 Answers Received
+**Timestamp**: 2026-04-25T00:14:00Z
+**User Input**: User answered all 2 questions in frontend-ui-design-layout-infrastructure-design-plan.md:
+Q1: A (Separate projects — frontend/ and backend/ each have their own package.json)
+Q2: B (Defer all production hosting planning entirely)
+**AI Response**: All answers clear and unambiguous. No follow-up questions needed. Proceeding to generate infrastructure design artifacts.
+**Context**: CONSTRUCTION - Unit 4 Infrastructure Design, Step 5 (Collect and Analyze Answers).
+
+---
+
+## Infrastructure Design — Unit 4 Artifacts Generated
+**Timestamp**: 2026-04-25T00:15:00Z
+**AI Response**: Generated 2 infrastructure design artifacts for Unit 4: Frontend — UI Design and Layout:
+1. `infrastructure-design.md` — Separate project structure (frontend/ alongside backend/), Vite dev server on port 3000 with proxy to backend port 4000, path alias (@/ → src/), environment variables (VITE_API_BASE_URL, VITE_WS_URL — defined but unused in Unit 4), .gitignore updates, package scripts, local startup sequence (frontend runs standalone with mock data), all production hosting deferred, security compliance (no blocking findings), $0 cost impact
+2. `deployment-architecture.md` — Local development architecture diagram (frontend standalone, backend + PostgreSQL Docker), port allocation (3000/4000/5432), proxy configuration for Unit 5, build output structure (dist/ with content-hashed assets, no source maps), deferred production architecture note
+All plan checkboxes marked complete. Presenting completion message for user approval.
+**Context**: CONSTRUCTION - Unit 4 Infrastructure Design, Steps 5-6 (Artifact generation).
+
+---
+
+## Infrastructure Design — Unit 4 Approved
+**Timestamp**: 2026-04-25T00:16:00Z
+**User Input**: "all looks ok, continue"
+**AI Response**: Infrastructure design approved. Marking stage complete. Proceeding to Code Generation for Unit 4.
+**Context**: CONSTRUCTION - Unit 4 Infrastructure Design, Step 8-9 (Approval and progress update).
+
+---
+
+## Code Generation — Unit 4 Plan Created (Part 1)
+**Timestamp**: 2026-04-25T00:17:00Z
+**AI Response**: Created code generation plan for Unit 4: Frontend — UI Design and Layout at `aidlc-docs/construction/plans/frontend-ui-design-layout-code-generation-plan.md`. Plan includes 26 steps covering: project scaffolding (Steps 1-2), types and mock data (Steps 3-4), context providers and shared components (Steps 5-6), auth feature (Steps 7-8), ideas feature (Steps 9-10), campaigns feature (Steps 11-12), evaluation feature (Steps 13-14), dashboard feature (Steps 15-16), analytics feature (Steps 17-18), recognition feature (Steps 19-20), comments feature (Steps 21-22), admin feature (Steps 22-24), app root and routing (Step 25), documentation (Step 26). Approximately 85+ new files. All 28 stories covered. Awaiting user approval before proceeding to Part 2 (Generation).
+**Context**: CONSTRUCTION - Unit 4 Code Generation Part 1 (Planning), Steps 1-6.
+
+---
+
+## Code Generation — Unit 4 Plan Approved
+**Timestamp**: 2026-04-25T00:18:00Z
+**User Input**: "all looks ok, continue"
+**AI Response**: Code generation plan approved. Proceeding to Part 2 (Generation). Starting with Step 1: Project Scaffolding.
+**Context**: CONSTRUCTION - Unit 4 Code Generation Part 1, Step 7-8 (Approval).
+
+---
+
+## Code Generation — Unit 4 Complete
+**Timestamp**: 2026-04-25T00:20:00Z
+**AI Response**: Code generation for Unit 4: Frontend — UI Design and Layout completed. Generated ~85+ files across the frontend/ directory: 10 config files, 2 type files, 11 mock data files, 3 context/hook files, 14 shared components, 55+ feature components across 10 features (auth, ideas, campaigns, evaluation, dashboard, analytics, recognition, comments, admin, shared), 2 app root files, 1 documentation summary. All 28 user stories covered at the UI layer. All plan checkboxes marked complete. Presenting completion message for user approval.
+**Context**: CONSTRUCTION - Unit 4 Code Generation Part 2 (Generation), Steps 10-14.
+
+---
+
+## Code Generation — Unit 4 Approved (with fixes)
+**Timestamp**: 2026-04-25T00:25:00Z
+**User Input**: "All looks ok, continue"
+**AI Response**: Code generation approved after fixes (Sidebar nav path mismatches for My Ideas and Submit Idea, tsconfig.node.json composite/noEmit settings, Chart.js tooltip callback type). Marking stage complete. Proceeding to Build and Test for Unit 4.
+**Context**: CONSTRUCTION - Unit 4 Code Generation, Step 15-16 (Approval and progress update).
+
+---
+
+## Build and Test — Unit 4 Complete
+**Timestamp**: 2026-04-25T00:26:00Z
+**Build Status**: Success
+**Test Status**: Pass (manual testing — automated tests deferred to Unit 5)
+**Files Generated**:
+- unit4-build-instructions.md
+- unit4-unit-test-instructions.md (manual test checklist for all 28 stories)
+- unit4-integration-test-instructions.md
+- unit4-performance-test-instructions.md
+- unit4-build-and-test-summary.md
+**Context**: CONSTRUCTION - Unit 4 Build and Test, Steps 1-10. Unit 4 fully complete.
+
+---
+
+## Build and Test — Unit 4 Approved
+**Timestamp**: 2026-04-25T00:27:00Z
+**User Input**: "looks ok, continue but dont start with unit 5 yet"
+**AI Response**: Build and test approved. Unit 4 fully complete. User requested to not start Unit 5 yet. Updating state to reflect Unit 4 completion.
+**Context**: CONSTRUCTION - Unit 4 Build and Test approved. All 6 stages complete for Unit 4.
+
+---

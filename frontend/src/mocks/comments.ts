@@ -1,0 +1,20 @@
+import { Role } from '@/types';
+import type { Comment } from '@/types';
+
+export const mockComments: Comment[] = [
+  { id: 'comment-1', ideaId: 'idea-1', authorId: 'user-panel-1', author: { id: 'user-panel-1', name: 'Ana Panel', role: Role.PANEL_MEMBER }, content: 'This is a very promising idea. Have you considered the integration costs with existing systems?', createdAt: '2026-02-16T12:00:00Z' },
+  { id: 'comment-2', ideaId: 'idea-1', authorId: 'user-emp-1', author: { id: 'user-emp-1', name: 'Pedro Employee', role: Role.EMPLOYEE }, content: 'Yes, we estimated integration costs at around $15K for the first phase.', createdAt: '2026-02-16T14:00:00Z' },
+  { id: 'comment-3', ideaId: 'idea-1', authorId: 'user-admin-1', author: { id: 'user-admin-1', name: 'Carlos Admin', role: Role.ADMIN }, content: 'Great discussion. Let us schedule a follow-up meeting to discuss implementation timeline.', createdAt: '2026-02-17T09:00:00Z' },
+  { id: 'comment-4', ideaId: 'idea-2', authorId: 'user-panel-2', author: { id: 'user-panel-2', name: 'Luis Panel', role: Role.PANEL_MEMBER }, content: 'The solar panel ROI calculation looks solid. What about maintenance costs?', createdAt: '2026-02-17T10:00:00Z' },
+  { id: 'comment-5', ideaId: 'idea-2', authorId: 'user-emp-2', author: { id: 'user-emp-2', name: 'Laura Employee', role: Role.EMPLOYEE }, content: 'Maintenance is estimated at $2K/year after the warranty period.', createdAt: '2026-02-17T11:30:00Z' },
+  { id: 'comment-6', ideaId: 'idea-3', authorId: 'user-panel-1', author: { id: 'user-panel-1', name: 'Ana Panel', role: Role.PANEL_MEMBER }, content: 'How would you handle matching algorithms? Any specific criteria?', createdAt: '2026-02-19T11:00:00Z' },
+  { id: 'comment-7', ideaId: 'idea-3', authorId: 'user-emp-3', author: { id: 'user-emp-3', name: 'Diego Employee', role: Role.EMPLOYEE }, content: 'We would use skills taxonomy and career path alignment as primary matching criteria.', createdAt: '2026-02-19T13:00:00Z' },
+  { id: 'comment-8', ideaId: 'idea-5', authorId: 'user-panel-1', author: { id: 'user-panel-1', name: 'Ana Panel', role: Role.PANEL_MEMBER }, content: 'E-waste recycling is a great addition. Do we have vendor partnerships for this?', createdAt: '2026-04-02T11:00:00Z' },
+  { id: 'comment-9', ideaId: 'idea-5', authorId: 'user-emp-2', author: { id: 'user-emp-2', name: 'Laura Employee', role: Role.EMPLOYEE }, content: 'We have identified two certified e-waste recyclers in the area.', createdAt: '2026-04-02T13:00:00Z' },
+  { id: 'comment-10', ideaId: 'idea-6', authorId: 'user-panel-3', author: { id: 'user-panel-3', name: 'Sofia Panel', role: Role.PANEL_MEMBER }, content: 'Interesting concept. How would you verify the quality of carbon offsets?', createdAt: '2026-04-04T10:00:00Z' },
+  { id: 'comment-11', ideaId: 'idea-7', authorId: 'user-panel-2', author: { id: 'user-panel-2', name: 'Luis Panel', role: Role.PANEL_MEMBER }, content: 'IoT sensors are a great approach. What is the estimated installation timeline?', createdAt: '2026-04-03T16:00:00Z' },
+  { id: 'comment-12', ideaId: 'idea-8', authorId: 'user-emp-1', author: { id: 'user-emp-1', name: 'Pedro Employee', role: Role.EMPLOYEE }, content: 'I have a prototype ready for demo if anyone is interested.', createdAt: '2026-04-18T12:00:00Z' },
+  { id: 'comment-13', ideaId: 'idea-11', authorId: 'user-panel-1', author: { id: 'user-panel-1', name: 'Ana Panel', role: Role.PANEL_MEMBER }, content: 'This would be very valuable for our product team.', createdAt: '2026-04-22T10:00:00Z' },
+  { id: 'comment-14', ideaId: 'idea-12', authorId: 'user-admin-1', author: { id: 'user-admin-1', name: 'Carlos Admin', role: Role.ADMIN }, content: 'We have been looking for a solution like this. Great timing!', createdAt: '2026-04-22T11:00:00Z' },
+  { id: 'comment-15', ideaId: 'idea-4', authorId: 'user-panel-3', author: { id: 'user-panel-3', name: 'Sofia Panel', role: Role.PANEL_MEMBER }, content: 'OCR accuracy might be a concern for handwritten invoices.', createdAt: '2026-02-20T15:00:00Z' },
+];
